@@ -15,6 +15,8 @@ nada se envía a servicios externos.
 ![licencia](https://img.shields.io/badge/licencia-Apache--2.0-green)
 ![cobertura](https://img.shields.io/badge/cobertura-79%25-brightgreen)
 ![ruff](https://img.shields.io/badge/estilo-ruff-261230)
+![mypy](https://img.shields.io/badge/tipos-mypy-2a6db2)
+![hypothesis](https://img.shields.io/badge/tests-Hypothesis-6f42c1)
 
 ---
 
@@ -216,25 +218,48 @@ estropee lo que ya funcionaba hace fallar los tests.
 ### Pruebas automáticas
 
 ```bash
-pytest -q --cov          # 44 pruebas, 79 % de cobertura; no descargan modelos
-ruff check susurro tests # estilo y errores comunes
-susurro evaluar --conjunto prueba
+make comprobar   # ruff + mypy + 53 tests con cobertura (79 %) + evaluación; no descarga modelos
 ```
 
 - **Unitarias:** parser (iOS/Android), léxico y entidades, polaridad y atribución, agregación, puntuación,
   combinaciones, perfiles, WER y redacción de datos personales.
+- **Basadas en propiedades (Hypothesis):** cientos de entradas generadas al azar comprueban invariantes:
+  - el parser recupera emisor y texto de cualquier conversación, también con mensajes de varias líneas;
+  - la redacción nunca deja un teléfono o un correo y es idempotente;
+  - la distancia de edición cumple las propiedades de una métrica;
+  - las combinaciones de regalos son mínimas, no se repiten y caben en el presupuesto.
+- **Compatibilidad de la caché:** un ajuste nuevo con su valor por defecto no invalida las transcripciones
+  ya hechas.
 - **Transcripción con un Whisper simulado:** caché, reanudación, fallos, idioma forzado, marcas de revisión
   y permiso.
 - **Extremo a extremo:** la demo completa por la línea de comandos. Se comprueba que el informe no contiene
   la dirección, el teléfono ni el correo que se meten en el chat, que el perfume de un tercero no se atribuye
   a la persona y que `purgar` borra todo lo procesado.
-- **Integración continua:** GitHub Actions en Ubuntu y macOS con Python 3.11 y 3.12, con lint, cobertura
-  mínima del 75 %, demo y evaluación publicada en el resumen de cada ejecución.
+- **Integración continua:** GitHub Actions en Ubuntu y macOS con Python 3.11 y 3.12, con lint, tipos,
+  cobertura mínima del 75 %, demo, evaluación publicada en el resumen de cada ejecución y comprobación de que
+  la wheel se instala y funciona en un entorno limpio.
 
 Lo que no se prueba en CI es la parte que necesita hardware o modelos reales (Apple Vision y la descarga de
 Whisper): esa parte se mide con `susurro benchmark`.
 
+## Ingeniería
+
+| Práctica | Cómo se aplica |
+|---|---|
+| **Decisiones documentadas** | [Registro de decisiones de arquitectura](docs/adr/) (ADR): contexto, alternativas descartadas y consecuencias de cada decisión importante. |
+| **Calidad medida, no supuesta** | Benchmark reproducible para elegir el modelo y conjunto de evaluación reservado para el extractor. Los umbrales de regresión hacen fallar la CI si algo empeora. |
+| **Pirámide de tests** | Unitarios, basados en propiedades, con dobles de prueba (Whisper simulado) y extremo a extremo por la CLI. |
+| **Análisis estático** | `ruff` (estilo, errores comunes, imports, modernización) y `mypy` con `check_untyped_defs`. |
+| **Hooks de pre-commit** | Lint, tipos, YAML/TOML, claves privadas y un hook propio que **impide añadir datos privados** aunque se fuerce con `git add -f`. |
+| **CI/CD** | Matriz de sistemas y versiones, cancelación de ejecuciones obsoletas, permisos mínimos y un flujo de *release* que publica la versión etiquetada con el paquete y sus notas. Ese flujo comprueba antes que la etiqueta coincide con la versión. |
+| **Versionado** | SemVer con la versión en un único sitio (`susurro/__init__.py`), [CHANGELOG](CHANGELOG.md) en formato Keep a Changelog y Conventional Commits. |
+| **Mantenimiento** | Dependabot mensual, plantillas de incidencias y de PR con la comprobación de privacidad, [guía de contribución](CONTRIBUTING.md) y [política de seguridad](SECURITY.md). |
+| **Diseño** | Módulos de responsabilidad única que se comunican con JSON. Lo variable va en perfiles declarativos (estrategia por configuración) y la caché es idempotente, por contenido. |
+
 ## Decisiones de diseño
+
+Resumen de preguntas frecuentes. El razonamiento completo, con las alternativas descartadas, está en
+[`docs/adr/`](docs/adr/).
 
 <details>
 <summary><b>¿Por qué todo en local y no una API en la nube?</b></summary>

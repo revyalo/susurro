@@ -60,3 +60,7 @@ def test_cli_evaluar_y_ayuda(tmp_path, capsys):
         main(["--help"])
     assert e.value.code == 0
     assert "evaluar" in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        main(["--version"])
+    from susurro import __version__
+    assert capsys.readouterr().out.strip() == f"susurro {__version__}"

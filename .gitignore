@@ -36,3 +36,5 @@ dist/
 htmlcov/
 .ruff_cache/
 evaluacion.md
+.mypy_cache/
+.hypothesis/

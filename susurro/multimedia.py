@@ -14,6 +14,7 @@ import logging
 import re
 import tempfile
 from pathlib import Path
+from typing import Any
 
 from . import gazetteer
 from .config import Config
@@ -66,7 +67,7 @@ def analizar_imagen(path: Path) -> dict:
 
 def fotogramas(path: Path, cada_s: float = 2.0, max_n: int = 12) -> list[Path]:
     import av
-    out = []
+    out: list[Path] = []
     tmpdir = Path(tempfile.mkdtemp(prefix="frames_"))
     with av.open(str(path)) as cont:
         if not cont.streams.video:
@@ -135,7 +136,7 @@ def procesar_multimedia(cfg: Config, forzar_permiso: bool = False, solo_imagenes
         try:
             path = Path(it["ruta"])
             if it["tipo"] == "imagen":
-                an = analizar_imagen(path) if vision else {"ocr": [], "caras": 0}
+                an: dict[str, Any] = analizar_imagen(path) if vision else {"ocr": [], "caras": 0}
                 texto = " ".join(l["texto"] for l in an["ocr"])
                 ind = indicios(f"{it['pie']} {texto}")
                 dec, mot = _decidir(ind, an["caras"], "imagen")
@@ -144,7 +145,8 @@ def procesar_multimedia(cfg: Config, forzar_permiso: bool = False, solo_imagenes
                      "ocr_lineas_total": len(an["ocr"])}
             else:  # vídeo o gif
                 frames = fotogramas(path) if vision else []
-                ocr_lineas, caras = [], 0
+                ocr_lineas: list[dict] = []
+                caras = 0
                 for f in frames:
                     an = analizar_imagen(f)
                     caras = max(caras, an["caras"])

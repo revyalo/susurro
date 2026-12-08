@@ -146,7 +146,8 @@ def contexto(mensajes: list[Mensaje], idx: int, n: int = 3, max_chars: int = 200
         t = m.texto if m.texto else f"[{m.tipo}]"
         return {"idx": m.idx, "fecha": m.fecha.isoformat(), "emisor": m.emisor, "texto": t[:max_chars]}
 
-    antes, despues = [], []
+    antes: list[dict] = []
+    despues: list[dict] = []
     i = idx - 1
     while i >= 0 and len(antes) < n:
         if mensajes[i].tipo != "sistema":

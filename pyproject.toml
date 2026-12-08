@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "susurro"
-version = "1.1.0"
+dynamic = ["version"]
 description = "Kit local y privado para transcribir, buscar y extraer información de exportaciones de WhatsApp (Faster-Whisper + OCR local)."
 readme = "README.md"
 license = "Apache-2.0"
@@ -21,10 +21,13 @@ dependencies = [
 keywords = ["whatsapp", "whisper", "speech-to-text", "ocr", "privacy", "local-first"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+dev = ["pytest>=8", "pytest-cov>=5", "hypothesis>=6", "ruff>=0.6", "mypy>=1.10", "pre-commit>=3", "build>=1"]
 
 [project.scripts]
 susurro = "susurro.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "susurro.__version__" }   # única fuente de la versión
 
 [tool.setuptools.packages.find]
 include = ["susurro*"]
@@ -34,6 +37,14 @@ testpaths = ["tests"]
 
 [tool.coverage.run]
 source = ["susurro"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["susurro"]
+ignore_missing_imports = true   # faster_whisper, av, Vision y Quartz no publican tipos
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
 
 [tool.ruff]
 line-length = 130

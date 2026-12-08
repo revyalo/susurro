@@ -1,0 +1,30 @@
+name: release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comprobar que la etiqueta coincide con la versión del paquete
+        run: |
+          version=$(python -c "import re;print(re.search(r'__version__ = \"(.+)\"', open('susurro/__init__.py').read())[1])")
+          test "v$version" = "${GITHUB_REF_NAME}" || { echo "La etiqueta ${GITHUB_REF_NAME} no coincide con $version"; exit 1; }
+      - run: pip install build && python -m build
+      - name: Extraer las notas de esta versión del CHANGELOG
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notas.md
+          test -s notas.md
+      - name: Crear la release con el paquete adjunto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" dist/* --title "susurro ${GITHUB_REF_NAME}" --notes-file notas.md

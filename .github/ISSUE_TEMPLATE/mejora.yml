@@ -1,0 +1,19 @@
+name: Propuesta de mejora
+description: Una idea, un perfil nuevo o una regla del extractor
+labels: ["mejora"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué problema resuelve
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+  - type: textarea
+    id: frases
+    attributes:
+      label: Frases de ejemplo (inventadas)
+      description: Para cambios del extractor, incluye frases que deban detectarse y alguna trampa que no.

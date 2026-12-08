@@ -11,7 +11,7 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-from . import hardware
+from . import __version__, hardware
 from .config import cargar as cargar_config
 
 
@@ -140,6 +140,7 @@ def cmd_purgar(cfg, args):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="susurro",
                                  description="Kit local y privado para transcribir y analizar exportaciones de WhatsApp.")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     ap.add_argument("--config", help="ruta a config.toml")
     ap.add_argument("-v", "--verbose", action="store_true")
     sub = ap.add_subparsers(dest="cmd", required=True)

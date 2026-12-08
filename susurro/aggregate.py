@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 from .extractor import Evidencia
 
@@ -80,7 +81,7 @@ def agregar(evs: list[Evidencia], cur: dict | None = None) -> list[dict]:
     grupos: dict[tuple[str, str], list[Evidencia]] = defaultdict(list)
     for e in evs:
         grupos[(e.categoria, e.preferencia)].append(e)
-    prefs = []
+    prefs: list[dict[str, Any]] = []
     for (cat, pref), lista in grupos.items():
         clase, just = clasificar(lista)
         manual = cur.get("preferencias", {}).get(f"{cat}|{pref}")

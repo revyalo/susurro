@@ -12,6 +12,7 @@ import re
 import time
 import unicodedata
 from pathlib import Path
+from typing import Any
 
 from .config import Config
 from .pipeline import cargar_transcripciones, crear_transcriptor
@@ -76,7 +77,7 @@ def ejecutar(cfg: Config, n: int = 8, variantes: list[dict] | None = None) -> di
         tr.modelo  # noqa: B018 — precarga para no contar la carga del modelo en el tiempo
         if tr.aj.modelo_refinado:
             tr._cargar(tr.aj.modelo_refinado)
-        fila = {"nombre": v["nombre"], "audio_s": 0.0, "proceso_s": 0.0, "errores": 0, "palabras": 0,
+        fila: dict[str, Any] = {"nombre": v["nombre"], "audio_s": 0.0, "proceso_s": 0.0, "errores": 0, "palabras": 0,
                 "dudosos": 0, "refinados": 0, "referencia": False, "detalle": []}
         for ref in muestra:
             path = cfg.export_dir / ref["archivo"]

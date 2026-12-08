@@ -30,7 +30,7 @@ def inventario(mensajes: list[Mensaje], export_dir: Path, n_contexto: int = 3) -
             "pie": m.texto,  # texto que acompaña al adjunto (caption)
             "contexto": contexto(mensajes, m.idx, n_contexto),
         })
-    huerfanos = []
+    huerfanos: list[dict] = []
     if export_dir.exists():
         for p in sorted(export_dir.iterdir()):
             if p.is_file() and p.name not in referenciados and not p.name.startswith(("_chat", ".")):

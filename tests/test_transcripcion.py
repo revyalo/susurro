@@ -105,3 +105,20 @@ def test_permiso_y_emisores_autorizados(monkeypatch, cfg):
     est = pipeline.procesar_audios(cfg)
     otro = next(v for v in est["archivos"].values() if v["emisor"] == "Beto")
     assert otro["estado"] == "omitido" and otro["motivo"] == "emisor no autorizado"
+
+
+def test_clave_de_cache_compatible_y_sensible():
+    """ADR-0004: los ajustes nuevos con su valor por defecto no invalidan cachés antiguas; cambiarlos sí."""
+    import hashlib
+    import json
+
+    from susurro.transcriber import Ajustes
+    a = Ajustes(modelo="large-v3", dispositivo="cpu", compute_type="int8", prompt_inicial="hola")
+    formato_v1 = [a.modelo, a.compute_type, a.beam_size, a.vad, a.prompt_inicial, list(a.idiomas_permitidos),
+                  a.idioma_por_defecto, a.umbral_prob_idioma]
+    assert a.clave() == hashlib.sha1(json.dumps(formato_v1).encode()).hexdigest()[:10]
+    distintas = {a.clave()} | {Ajustes(**{**a.__dict__, k: v}).clave() for k, v in
+                               [("modelo", "large-v3-turbo"), ("modo_idioma", "fijo"), ("modelo_refinado", "large-v3"),
+                                ("lote", 8), ("beam_size", 1)]}
+    assert len(distintas) == 6
+    assert Ajustes(**{**a.__dict__, "dispositivo": "cuda"}).clave() == a.clave()   # no cambia el resultado

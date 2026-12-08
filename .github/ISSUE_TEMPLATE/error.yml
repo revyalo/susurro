@@ -1,0 +1,35 @@
+name: Informe de error
+description: Algo no funciona como debería
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **No pegues datos reales** (mensajes, transcripciones, nombres, capturas). Reprodúcelo con frases inventadas.
+        Si el error expone datos personales, usa el aviso privado de la pestaña *Security*.
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué ocurre y qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: reproducir
+    attributes:
+      label: Cómo reproducirlo
+      description: Comando ejecutado y, si aplica, un chat mínimo inventado.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión (`susurro --version`), sistema y versión de Python
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Registro
+      description: Las últimas líneas de `data/logs/ejecucion-*.log`. Revisa que no contengan texto privado.
+      render: text

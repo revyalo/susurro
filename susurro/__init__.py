@@ -1,2 +1,2 @@
-"""Analizador multimodal local de exportaciones de WhatsApp para elegir regalos."""
-__version__ = "1.0.0"
+"""susurro: kit local y privado para transcribir y analizar exportaciones de WhatsApp."""
+__version__ = "1.2.0"

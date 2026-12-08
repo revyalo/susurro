@@ -1,0 +1,31 @@
+# pre-commit install   →   se ejecuta en cada commit
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      - id: detect-private-key
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy
+        entry: mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+      # Red de seguridad además del .gitignore: impide añadir datos privados aunque se fuerce con «git add -f»
+      - id: sin-datos-privados
+        name: sin datos privados
+        entry: "Datos privados: no se pueden añadir al repositorio"
+        language: fail
+        files: '^(data|output)/|(^|/)config/(local\.toml|curacion\.json)$|\.(opus|ogg|m4a|mp3|wav|zip)$|(^|/)_chat\.txt$'
+        exclude: '^ejemplos/demo/export/_chat\.txt$'

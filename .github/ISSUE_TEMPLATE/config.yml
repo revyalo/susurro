@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problema de privacidad o seguridad
+    url: https://github.com/revyalo/susurro/security/advisories/new
+    about: Avísalo en privado, sin abrir una incidencia pública.
