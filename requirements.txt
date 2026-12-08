@@ -1,8 +1,8 @@
 # Equivalente a `pip install -e .[dev]` (ver pyproject.toml)
-faster-whisper>=1.1          # transcripción local (CTranslate2)
-av>=12                       # decodificación (el proyecto usa su propio wrapper, compatible con PyAV 15+)
+faster-whisper>=1.2.1          # transcripción local (CTranslate2)
+av>=18.1.1                       # decodificación (el proyecto usa su propio wrapper, compatible con PyAV 15+)
 numpy
-Pillow>=10                   # fotogramas de vídeo para OCR
-pyobjc-framework-Vision>=10; sys_platform == "darwin"   # OCR y detección de caras locales (Apple Vision)
-pyobjc-framework-Quartz>=10; sys_platform == "darwin"
-pytest>=8
+Pillow>=13.0.0                   # fotogramas de vídeo para OCR
+pyobjc-framework-Vision>=13.1; sys_platform == "darwin"   # OCR y detección de caras locales (Apple Vision)
+pyobjc-framework-Quartz>=13.1; sys_platform == "darwin"
+pytest>=9.2.0
