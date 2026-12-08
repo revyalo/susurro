@@ -1,0 +1,55 @@
+# Configuración del analizador. Las rutas son relativas a la raíz del proyecto.
+# Puedes sobrescribir cualquier valor en config/local.toml (ignorado por Git).
+
+[rutas]
+export_zip = ""                         # opcional: ruta al ZIP; `regalos extract` lo descomprime en data/raw/export
+export_dir = "data/raw/export"          # carpeta con _chat.txt y los adjuntos
+chat_file = "_chat.txt"
+data_dir = "data"                       # caché, transcripciones, OCR, registros (ignorado por Git)
+output_dir = "output"                   # informes generados (ignorado por Git: contienen datos personales)
+curacion = "config/curacion.json"       # validación manual de evidencias (ignorado por Git)
+
+[participantes]
+# Nombre exacto del emisor en el export -> nombre real. Pon los reales en config/local.toml (ignorado por Git),
+# por ejemplo:  "Ana 🌸" = "Ana"   y   "Yo" = "Luis"
+
+[analisis]
+perfil = "perfiles/regalo"              # qué buscar y cómo presentarlo (ver perfiles/)
+objetivo = "Objetivo"                   # persona para la que se busca regalo (defínela en local.toml)
+contexto_mensajes = 3                   # mensajes anteriores/posteriores que se vinculan a cada audio
+presupuesto_grupo = 20.0
+presupuesto_max = 30.0
+
+[privacidad]
+# Permiso para procesar grabaciones. La transcripción se niega si es false.
+# Lo concede quien ejecuta la herramienta, que es participante del chat; el análisis es 100 % local.
+permiso_audios = false                  # actívalo en local.toml solo si tienes autorización
+nota_permiso = ""
+emisores_autorizados = []              # solo se transcriben audios de estos emisores (vacío = todos)
+procesar_stickers = false
+redactar_datos_personales = true        # elimina direcciones, teléfonos y correos de los fragmentos de los informes
+
+[transcripcion]
+modelo = "auto"                         # auto | tiny | base | small | medium | large-v3 | turbo ...
+dispositivo = "auto"                    # auto | cpu | cuda
+compute_type = "auto"                   # auto | int8 | int8_float16 | float16 | float32
+beam_size = 5
+idiomas_permitidos = ["es", "en"]       # si la detección sale fuera o con baja probabilidad, se fuerza el idioma por defecto
+idioma_por_defecto = "es"
+umbral_prob_idioma = 0.60
+vad = true
+prompt_inicial = "Audio de WhatsApp informal en español de España entre dos amigos, con alguna palabra en inglés."
+formatos = ["opus", "ogg", "m4a", "mp3", "wav"]
+# --- rendimiento (ver `susurro benchmark`) ---
+modo_idioma = "fijo_con_respaldo"       # auto: detecta siempre | fijo: usa idioma_por_defecto (1 pasada menos)
+                                        # fijo_con_respaldo: fijo, y solo detecta si la confianza media cae bajo respaldo_logprob
+respaldo_logprob = -1.0
+modelo_refinado = ""                    # p. ej. "large-v3": re-transcribe solo segmentos dudosos con un modelo más preciso
+lote = 1                                # >1 activa inferencia por lotes (BatchedInferencePipeline) en audios > 60 s
+
+[calidad]
+logprob_min = -0.80        # segmentos por debajo se marcan como dudosos
+no_speech_max = 0.60
+compresion_max = 2.4
+prob_palabra_min = 0.40
+fuzzy_umbral = 0.80        # similitud mínima para sugerir corrección de nombres

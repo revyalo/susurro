@@ -1,0 +1,41 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "ruff>=0.6"
+      - run: ruff check susurro tests
+
+  pytest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Instalar
+        run: pip install -e ".[dev]"
+      - name: Pruebas con cobertura (sin descargar modelos: Whisper se simula)
+        run: pytest -q --cov --cov-report=term --cov-fail-under=75
+      - name: Demo con datos inventados
+        run: susurro --config ejemplos/demo/config/config.toml analizar
+      - name: Evaluación del extractor (conjunto reservado)
+        run: susurro evaluar --conjunto prueba --salida evaluacion.md && cat evaluacion.md >> "$GITHUB_STEP_SUMMARY"

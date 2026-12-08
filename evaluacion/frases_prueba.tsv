@@ -1,0 +1,39 @@
+# Conjunto de PRUEBA (reservado): escrito y etiquetado antes de mejorar las reglas y no usado para ajustarlas.
+# Mismo formato que frases_etiquetadas.tsv (que es el conjunto de desarrollo).
+emisor	preferencia	polaridad	atribucion	tipo	texto
+O	Billie Eilish	positiva	propia	normal	Billie Eilish me flipa, tiene una voz increíble
+O	anillos	negativa	propia	normal	Los anillos gordos no me gustan, me molestan
+O	pendientes	deseo	propia	normal	Quiero unos pendientes de aro pequeñitos
+O	velas	posesion	propia	normal	Ya tengo un montón de velas en la habitación
+O	dorado	negativa	propia	normal	El dorado me parece hortera, no lo soporto
+O	perros	positiva	propia	normal	Adoro los perros salchicha
+O	chocolate	positiva	propia	normal	El chocolate negro es lo que más me gusta
+O	pijamas	deseo	propia	normal	Me hace falta un pijama nuevo
+O	fotografía	positiva	propia	normal	Me encanta la fotografía analógica
+O	ramen	positiva	propia	normal	El ramen de ayer estaba buenísimo, me encantó
+O	bolsos	carencia	propia	normal	No tengo ningún bolso para salir
+O	The Office	positiva	propia	normal	The Office es mi serie favorita
+O	verde	negativa	propia	normal	Odio el verde pistacho
+O	baile	neutra	propia	normal	Mañana tengo clase de baile
+X	patinaje	positiva	del_emisor_no_objetivo	normal	A mí me encanta patinar, el patinaje es lo mejor
+X	perfumes	positiva	terceros	normal	A mi prima le encantan los perfumes de vainilla
+X	Sabrina Carpenter	neutra	sobre_objetivo	normal	¿Has escuchado el disco nuevo de Sabrina Carpenter?
+X	café	positiva	sobre_objetivo	normal	Como a ti te gusta tanto el café te he traído uno
+X	videojuegos	positiva	del_emisor_no_objetivo	normal	Me paso el finde jugando a videojuegos, me flipan
+O	Rosalía	positiva	propia	dificil	Rosalía es una diosa, no me canso de escucharla
+O	helado	deseo	propia	dificil	Me comería un helado ahora mismo
+O	pizza	negativa	propia	dificil	La pizza con piña ni de broma
+O	collares	posesion	propia	dificil	Llevo el collar que me compré en Lisboa
+O	series	negativa	propia	dificil	No soy nada de series largas, me aburren
+O	Arctic Monkeys	positiva	propia	dificil	Últimamente no paro de poner Arctic Monkeys
+O	negro	positiva	propia	dificil	Casi todo lo que me pongo es negro, es mi color
+O	sudaderas	deseo	propia	dificil	Me pillaría esa sudadera si no fuese tan cara
+O	Harry Styles	positiva	propia	dificil	Harry Styles is my comfort artist
+O	yoga/pilates	negativa	propia	dificil	Pilates otra vez, qué pereza
+X	Taylor Swift	positiva	sobre_objetivo	dificil	Sé que eres muy de Taylor Swift
+O	!pasta	-	-	normal	Me he gastado una pasta en el súper
+O	!negro	-	-	normal	Lo tengo todo negro de tanto trabajo
+O	!correr	-	-	normal	Voy a correr al súper antes de que cierre
+O	!Rels B	-	-	normal	Rels es el apellido de mi profe
+O	!cocina	-	-	dificil	He dejado la cocina hecha un desastre
+O	!Zara	-	-	normal	Zara, mi compañera de piso, te manda saludos

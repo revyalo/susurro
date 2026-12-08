@@ -1,0 +1,47 @@
+# Configuración de la demo: datos 100 % inventados. Ejecuta desde la raíz del repositorio:
+#   susurro --config ejemplos/demo/config/config.toml analizar
+[rutas]
+export_zip = ""
+export_dir = "export"
+chat_file = "_chat.txt"
+data_dir = "datos"
+output_dir = "salida"
+curacion = "config/curacion.json"
+
+[participantes]
+"Ana 🌙" = "Ana"
+"Leo" = "Leo"
+
+[analisis]
+perfil = "../../perfiles/regalo"
+objetivo = "Ana"
+contexto_mensajes = 3
+presupuesto_grupo = 20.0
+presupuesto_max = 30.0
+
+[privacidad]
+permiso_audios = true
+nota_permiso = "Datos de demostración."
+emisores_autorizados = ["Ana", "Leo"]
+procesar_stickers = false
+redactar_datos_personales = true
+
+[transcripcion]
+modelo = "auto"
+dispositivo = "auto"
+compute_type = "auto"
+beam_size = 5
+idiomas_permitidos = ["es", "en"]
+idioma_por_defecto = "es"
+umbral_prob_idioma = 0.60
+vad = true
+prompt_inicial = ""
+formatos = ["opus", "ogg", "m4a", "mp3", "wav"]
+modo_idioma = "fijo_con_respaldo"
+
+[calidad]
+logprob_min = -0.80
+no_speech_max = 0.60
+compresion_max = 2.4
+prob_palabra_min = 0.40
+fuzzy_umbral = 0.80

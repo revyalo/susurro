@@ -1,0 +1,40 @@
+# Perfil «regalo»: busca gustos de una persona y propone regalos con evidencias.
+# Un perfil define qué se busca y cómo se presenta, sin tocar el código.
+
+[perfil]
+nombre = "regalo"
+descripcion = "Gustos, deseos y objetos que ya tiene una persona, y propuestas de regalo puntuadas."
+catalogo = "catalogo.toml"          # ruta relativa a esta carpeta
+
+# Preferencias que quien usa la herramienta ya conoce (conocimiento previo, no evidencia del chat).
+# Suben la adecuación de las ideas relacionadas, pero nunca crean evidencias.
+[prioridades]
+claves = ["musica_artista|Lana del Rey", "colores|granate/burdeos", "joyeria|pulseras", "musica_artista|Olivia Rodrigo"]
+
+# Combinaciones a proponer: conjuntos mínimos de ideas que cubren todos los grupos indicados.
+[[combinacion]]
+nombre = "Lana del Rey + pulsera granate"
+grupos = ["lana", "pulsera"]
+
+[[combinacion]]
+nombre = "Lana del Rey + pulsera + detalle para el concierto de Olivia"
+grupos = ["lana", "pulsera", "olivia"]
+
+# Secciones específicas del informe de gustos (el resto de categorías va a «Otros gustos»).
+[[seccion]]
+titulo = "Investigación específica: Lana del Rey y música"
+categorias = ["musica_artista", "musica_album", "musica_cancion", "musica_formato", "concierto", "musica_plataforma"]
+nota = "lana"
+
+[[seccion]]
+titulo = "Investigación específica: accesorios"
+categorias = ["joyeria", "materiales_accesorios", "colores", "marca"]
+nota = "accesorios"
+
+# Ampliaciones del léxico y del diccionario de entidades, sin tocar el código.
+# [lexico.joyeria]
+# reglas = [["(?<![a-záéíóúñü])gargantillas?(?![a-záéíóúñü])", "gargantillas"]]
+#
+# [entidades."Phoebe Bridgers"]
+# categoria = "musica_artista"
+# alias = ["phoebe bridgers"]

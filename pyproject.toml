@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "susurro"
+version = "1.1.0"
+description = "Kit local y privado para transcribir, buscar y extraer información de exportaciones de WhatsApp (Faster-Whisper + OCR local)."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+dependencies = [
+  "faster-whisper>=1.1",
+  "av>=12",
+  "numpy",
+  "Pillow>=10",
+  "pyobjc-framework-Vision>=10; sys_platform == 'darwin'",
+  "pyobjc-framework-Quartz>=10; sys_platform == 'darwin'",
+]
+keywords = ["whatsapp", "whisper", "speech-to-text", "ocr", "privacy", "local-first"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+susurro = "susurro.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["susurro*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["susurro"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E741"]   # «L» es la lista de líneas de cada informe
+
+[tool.ruff.lint.per-file-ignores]
+# Tablas de datos (léxico, entidades) y plantillas Markdown: más legibles en una línea
+"susurro/extractor.py" = ["E501"]
+"susurro/gazetteer.py" = ["E501"]
+"susurro/reports.py" = ["E501"]

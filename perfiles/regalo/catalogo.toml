@@ -1,0 +1,175 @@
+# Catálogo de ideas candidatas. Los precios son ORIENTATIVOS (rangos habituales en tiendas españolas
+# y Etsy/Amazon); hay que verificarlos antes de comprar. La herramienta nunca compra nada.
+#
+# afinidad: claves "categoria|preferencia" que respaldan la idea (se usa la mejor clasificación encontrada)
+# requiere: claves que, si NO están respaldadas, penalizan (p. ej. un vinilo sin tocadiscos)
+# riesgo_posesion: claves de posesión que indican que ya lo tiene
+# grupo: "lana" | "pulsera" | "olivia" | "otro"  (para formar combinaciones)
+
+[[idea]]
+id = "pulsera_letras_lana"
+nombre = "Pulsera de cuentas granate con letras de Lana del Rey («LANA», «LDR»; estilo friendship bracelet)"
+grupo = "lana+pulsera"
+precio_min = 6
+precio_max = 14
+afinidad = ["musica_artista|Lana del Rey", "colores|granate/burdeos", "joyeria|pulseras"]
+requiere = []
+riesgo_posesion = ["posesion|pulseras"]
+utilidad = 4
+originalidad = 5
+personalizacion = 5
+notas = "Etsy o hecha a mano. Elegir la canción solo si hay evidencia de que es de sus favoritas; si no, usar un título neutro de la artista."
+
+[[idea]]
+id = "pulsera_cordon_granate"
+nombre = "Pulsera de cordón/hilo trenzado granate ajustable"
+grupo = "pulsera"
+precio_min = 5
+precio_max = 12
+afinidad = ["colores|granate/burdeos", "joyeria|pulseras", "materiales_accesorios|cordón/hilo"]
+requiere = []
+riesgo_posesion = ["posesion|pulseras"]
+utilidad = 4
+originalidad = 2
+personalizacion = 2
+notas = "Opción segura y barata para completar combinación."
+
+[[idea]]
+id = "pulsera_granate_piedra"
+nombre = "Pulsera de cuentas de piedra granate natural (garnet) con cierre elástico"
+grupo = "pulsera"
+precio_min = 9
+precio_max = 20
+afinidad = ["colores|granate/burdeos", "joyeria|pulseras", "materiales_accesorios|cuentas/perlas"]
+requiere = []
+riesgo_posesion = ["posesion|pulseras"]
+utilidad = 4
+originalidad = 4
+personalizacion = 2
+notas = "El 'granate' es también una piedra: juego de palabras bonito para explicarlo en la tarjeta."
+
+[[idea]]
+id = "pulsera_charm_inicial"
+nombre = "Pulsera granate fina con charm/inicial (dorado o plateado según su preferencia)"
+grupo = "pulsera"
+precio_min = 8
+precio_max = 18
+afinidad = ["colores|granate/burdeos", "joyeria|pulseras", "materiales_accesorios|dorado", "materiales_accesorios|plateado/plata", "materiales_accesorios|minimalista"]
+requiere = []
+riesgo_posesion = ["posesion|pulseras"]
+utilidad = 4
+originalidad = 3
+personalizacion = 4
+notas = "Elegir el metal solo si hay evidencia (dorado vs plateado)."
+
+[[idea]]
+id = "cd_lana"
+nombre = "CD de un álbum de Lana del Rey"
+grupo = "lana"
+precio_min = 11
+precio_max = 16
+afinidad = ["musica_artista|Lana del Rey", "musica_formato|CD"]
+requiere = ["musica_formato|CD"]
+riesgo_posesion = ["posesion|CD"]
+utilidad = 3
+originalidad = 2
+personalizacion = 2
+notas = "Solo tiene sentido si escucha o colecciona CDs; sin evidencia, riesgo de que acabe en un cajón."
+
+[[idea]]
+id = "vinilo_lana"
+nombre = "Vinilo de un álbum de Lana del Rey"
+grupo = "lana"
+precio_min = 21
+precio_max = 35
+afinidad = ["musica_artista|Lana del Rey", "musica_formato|vinilos", "musica_formato|tocadiscos"]
+requiere = ["musica_formato|tocadiscos"]
+riesgo_posesion = ["posesion|vinilos"]
+utilidad = 3
+originalidad = 3
+personalizacion = 2
+notas = "Supera o roza el máximo; requiere tocadiscos (o gusto por coleccionar)."
+
+[[idea]]
+id = "libro_poemas_lana"
+nombre = "Libro de poemas de Lana del Rey «Violet Bent Backwards Over the Grass» (edición en inglés)"
+grupo = "lana"
+precio_min = 17
+precio_max = 24
+afinidad = ["musica_artista|Lana del Rey", "libros|poesía", "libros|libros", "libros|lectura"]
+requiere = []
+riesgo_posesion = []
+utilidad = 3
+originalidad = 4
+personalizacion = 2
+notas = "Original para fans; mejor si hay evidencia de que lee. No se ha confirmado traducción oficial al español: comprobar."
+
+[[idea]]
+id = "lamina_lana"
+nombre = "Lámina/póster A4-A3 de Lana del Rey o de la portada de su álbum favorito"
+grupo = "lana"
+precio_min = 6
+precio_max = 15
+afinidad = ["musica_artista|Lana del Rey", "musica_album|*"]
+requiere = []
+riesgo_posesion = []
+utilidad = 2
+originalidad = 3
+personalizacion = 3
+notas = "Barato y combinable; si se conoce el álbum favorito, sube mucho de valor."
+
+[[idea]]
+id = "tote_lana"
+nombre = "Tote bag con diseño/letra de Lana del Rey"
+grupo = "lana"
+precio_min = 9
+precio_max = 18
+afinidad = ["musica_artista|Lana del Rey", "ropa_estilo|bolsos", "ropa_estilo|estética"]
+requiere = []
+riesgo_posesion = []
+utilidad = 4
+originalidad = 3
+personalizacion = 3
+notas = "Útil a diario (clase/biblioteca)."
+
+[[idea]]
+id = "camiseta_lana"
+nombre = "Camiseta merch de Lana del Rey"
+grupo = "lana"
+precio_min = 15
+precio_max = 30
+afinidad = ["musica_artista|Lana del Rey", "ropa_estilo|camisetas"]
+requiere = []
+riesgo_posesion = []
+utilidad = 3
+originalidad = 2
+personalizacion = 1
+notas = "Riesgo de talla; consume casi todo el presupuesto."
+
+[[idea]]
+id = "merch_olivia"
+nombre = "Detalle de Olivia Rodrigo (pulsera/llavero/lámina GUTS o SOUR)"
+grupo = "olivia"
+precio_min = 6
+precio_max = 18
+afinidad = ["musica_artista|Olivia Rodrigo", "concierto|Unraveled Tour", "musica_album|GUTS", "musica_album|SOUR"]
+requiere = []
+riesgo_posesion = ["concierto|Unraveled Tour"]
+utilidad = 2
+originalidad = 3
+personalizacion = 2
+notas = "Alternativa musical. Si va a ir al concierto, puede comprar merch oficial allí: evitar duplicar."
+
+[[idea]]
+id = "pulsera_concierto_olivia"
+nombre = "Pulsera de cuentas «OLIVIA» para llevar al concierto (colores no morados)"
+grupo = "olivia"
+precio_min = 4
+precio_max = 8
+afinidad = ["musica_artista|Olivia Rodrigo", "concierto|Unraveled Tour", "joyeria|pulseras"]
+requiere = []
+riesgo_posesion = []
+utilidad = 3
+originalidad = 4
+personalizacion = 4
+notas = "Para estrenar en el concierto. La estética de GUTS es morada: hacerla en granate/negro/blanco."

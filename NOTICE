@@ -1,0 +1,7 @@
+susurro — kit local para transcribir y analizar exportaciones de WhatsApp
+Copyright 2026 revyalo
+
+Este producto incluye software desarrollado por terceros y usado como dependencia
+(no redistribuido): faster-whisper y CTranslate2 (MIT), modelos Whisper de OpenAI (MIT),
+PyAV (BSD-3-Clause), PyObjC (MIT), NumPy (BSD-3-Clause) y Pillow (MIT-CMU).
+Los pesos de los modelos se descargan en tiempo de ejecución y no forman parte de este repositorio.

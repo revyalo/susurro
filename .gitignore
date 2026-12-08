@@ -1,0 +1,38 @@
+# --- Datos privados: NUNCA al repositorio ---
+data/
+output/
+*.opus
+*.ogg
+*.m4a
+*.mp3
+*.wav
+*.mp4
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.zip
+_chat.txt
+config/curacion.json
+config/local.toml
+
+# --- Entorno ---
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# --- Demo con datos inventados: sí se versiona ---
+!ejemplos/demo/export/_chat.txt
+ejemplos/demo/datos/
+ejemplos/demo/salida/
+*.egg-info/
+build/
+dist/
+
+# Herramientas de calidad
+.coverage
+htmlcov/
+.ruff_cache/
+evaluacion.md

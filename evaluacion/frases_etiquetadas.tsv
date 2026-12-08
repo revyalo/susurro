@@ -1,0 +1,63 @@
+# Conjunto de evaluación del extractor (frases inventadas, etiquetadas a mano ANTES de medir).
+# Objetivo de la conversación: Ana. Emisor O = Ana (objetivo), X = la otra persona.
+# preferencia: valor canónico esperado; con «!» delante, NO debe detectarse (falso positivo a evitar).
+# polaridad: positiva | negativa | deseo | posesion | carencia | regalo_recibido | neutra
+# atribucion: propia | sobre_objetivo | terceros | del_emisor_no_objetivo | incierta
+# Las preguntas se etiquetan como «neutra»: preguntar por algo no dice si gusta.
+# tipo: normal | dificil (ironía, negación compleja, inglés, verbos poco frecuentes…)
+emisor	preferencia	polaridad	atribucion	tipo	texto
+O	Lana del Rey	positiva	propia	normal	Me encanta Lana del Rey, la escucho todos los días
+O	pulseras	positiva	propia	normal	Las pulseras finitas me gustan muchísimo
+O	granate/burdeos	positiva	propia	normal	Mi color favorito es el granate
+O	morado/lila	negativa	propia	normal	El morado no me gusta nada
+O	vinilos	deseo	propia	normal	Ojalá tener algún día un vinilo suyo
+O	tocadiscos	carencia	propia	normal	No tengo tocadiscos, así que nada de vinilos
+O	Olivia Rodrigo	positiva	propia	normal	Tengo entradas para ver a Olivia Rodrigo en concierto
+O	series coreanas	positiva	propia	normal	Estoy enganchadísima a las series coreanas
+O	Juego de tronos	positiva	propia	normal	Me estoy leyendo los libros de Juego de tronos y me flipan
+O	sushi	positiva	propia	normal	Hoy cenamos sushi, lo mejor del mundo
+O	perfumes	negativa	propia	normal	Los perfumes dulces no los soporto
+O	Taylor Swift	negativa	propia	normal	Taylor Swift no me hace gracia
+O	camisetas	deseo	propia	normal	Me quiero comprar una camiseta de la gira
+O	calzado	negativa	propia	normal	Odio las botas de tacón
+O	gimnasio	positiva	propia	normal	Voy al gimnasio cuatro días a la semana y me encanta
+O	vestidos	posesion	propia	normal	Me compré un vestido negro para la boda
+O	papelería	regalo_recibido	propia	normal	Me regalaron una libreta preciosa por mi cumple
+O	rosa	negativa	propia	normal	El rosa chicle es horrible
+O	anime	positiva	propia	normal	El anime es mi vida, me encanta
+O	gatos	positiva	propia	normal	Me muero con los gatos
+O	café	deseo	propia	normal	Necesito un café ya
+O	libros	neutra	propia	normal	Tengo que devolver el libro a la biblioteca
+O	collares	positiva	terceros	normal	A mi madre le encantan los collares
+X	collares	positiva	terceros	normal	A mi hermana le encantan los collares de perlas
+X	Harry Potter	positiva	del_emisor_no_objetivo	normal	Harry Potter es mi saga favorita
+X	pulseras	deseo	del_emisor_no_objetivo	normal	Necesito una pulsera nueva para mí
+X	sudaderas	neutra	del_emisor_no_objetivo	normal	He visto una sudadera en una tienda del centro
+X	Lana del Rey	neutra	sobre_objetivo	normal	¿Te gusta Lana del Rey?
+X	granate/burdeos	neutra	sobre_objetivo	normal	¿Cuál es tu color favorito, el granate?
+X	Olivia Rodrigo	positiva	sobre_objetivo	dificil	Tú que eres fan de Olivia Rodrigo, ¿has visto lo de la gira?
+X	Bad Bunny	positiva	del_emisor_no_objetivo	dificil	Yo escucho mucho Bad Bunny en el gym
+O	pulseras	posesion	propia	dificil	Ya tengo una pulsera morada que me regaló mi prima
+O	Studio Ghibli	positiva	propia	dificil	Las pelis de Ghibli me dan muchísima paz
+O	Mi vecino Totoro	positiva	propia	dificil	Totoro es lo más bonito que existe
+O	marrón	positiva	propia	dificil	Para la habitación prefiero tonos marrones, cálidos
+O	gyozas	positiva	propia	dificil	Las gyozas me vuelven loca
+O	conciertos	deseo	propia	dificil	Me encantaría ir a más conciertos este año
+O	Harry Potter	negativa	propia	dificil	Nunca me ha gustado Harry Potter
+O	plateado/plata	positiva	propia	dificil	Prefiero la plata antes que el oro
+O	Olivia Rodrigo	positiva	propia	dificil	I'm obsessed with Olivia's new album
+O	sudaderas	positiva	propia	dificil	Vivo en sudadera, son lo más cómodo del mundo
+O	Netflix	neutra	propia	dificil	Ayer vi una peli en Netflix
+O	conciertos	negativa	propia	dificil	Sí, claro, me encantan los conciertos con tres horas de cola 🙄
+O	maquillaje	neutra	propia	dificil	Casi no uso maquillaje, solo rímel
+O	!lectura	-	-	normal	Perdona, ahora leo tu mensaje
+O	!Lana del Rey	-	-	normal	Me he comprado un jersey de lana gordito
+O	!uñas	-	-	normal	Tengo que hacer unas cuantas cosas antes de salir
+O	!Olivia Rodrigo	-	-	normal	Olivia, la de clase, me ha escrito
+O	!Taylor Swift	-	-	normal	Taylor, el perro de mi vecina, no para de ladrar
+O	!manga	-	-	normal	Me he manchado la manga corta de la camisa
+X	!té/matcha	-	-	normal	Te lo digo luego que ahora estoy liado
+O	!rojo	-	-	dificil	Me he puesto roja de la vergüenza
+O	!azul	-	-	dificil	Esta mañana el cielo estaba azul y precioso
+O	!Mora	-	-	normal	La mora de la tarta estaba buenísima
+X	!lectura	-	-	normal	Cuando puedas lee el correo que te he mandado
