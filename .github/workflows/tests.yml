@@ -32,9 +32,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
         python: ["3.11", "3.12"]
+        include:   # macOS (donde funcionan Apple Vision y el OCR) solo con una versión: sus runners escasean
+          - os: macos-latest
+            python: "3.12"
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
